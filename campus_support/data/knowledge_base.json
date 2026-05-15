@@ -1,0 +1,65 @@
+{
+  "login_access": [
+    {
+      "title": "Password or portal sign-in problem",
+      "keywords": ["password", "login", "locked", "portal", "mfa", "duo"],
+      "quick_fix": "Try resetting the campus password, then sign out of all browser sessions and sign in again using a private browser window.",
+      "staff_action": "Verify account status, MFA enrollment, and recent password reset activity before escalating to identity management.",
+      "source": "Campus IT account checklist"
+    }
+  ],
+  "email": [
+    {
+      "title": "Email or Outlook access issue",
+      "keywords": ["email", "outlook", "mail", "calendar", "attachment"],
+      "quick_fix": "Open webmail in a private browser window and check whether Outlook desktop has any pending sign-in prompts.",
+      "staff_action": "Check mailbox license, service status, and client configuration; request a screenshot if the error message is unclear.",
+      "source": "Campus email support checklist"
+    }
+  ],
+  "computer_lab": [
+    {
+      "title": "Computer lab device problem",
+      "keywords": ["lab", "computer", "workstation", "printer", "software", "monitor"],
+      "quick_fix": "Try a neighboring workstation and note the exact computer number, lab room, and any visible error message.",
+      "staff_action": "Route to lab support with workstation ID, room, software name, and whether the problem affects one or multiple machines.",
+      "source": "Computer lab incident checklist"
+    }
+  ],
+  "classroom_tech": [
+    {
+      "title": "Classroom presentation equipment issue",
+      "keywords": ["projector", "classroom", "microphone", "speaker", "screen", "podium", "hdmi"],
+      "quick_fix": "Check that the podium input source matches the connected device and reconnect the HDMI or USB-C adapter.",
+      "staff_action": "Dispatch classroom technology support if a live class is affected; include room number and equipment type.",
+      "source": "Classroom technology quick response guide"
+    }
+  ],
+  "network": [
+    {
+      "title": "Wi-Fi or network connectivity issue",
+      "keywords": ["wifi", "wi-fi", "eduroam", "network", "internet", "vpn"],
+      "quick_fix": "Forget and reconnect to the campus Wi-Fi network, then confirm whether the issue occurs on another device.",
+      "staff_action": "Collect building, floor, device type, network name, and whether nearby users are affected.",
+      "source": "Campus network support checklist"
+    }
+  ],
+  "student_services": [
+    {
+      "title": "Student services request",
+      "keywords": ["registration", "transcript", "tuition", "advising", "course", "schedule"],
+      "quick_fix": "Check the student portal task list and attach any reference number or screenshot from the service page.",
+      "staff_action": "Route to the appropriate administrative office and confirm identity-sensitive details through approved channels.",
+      "source": "Student services routing guide"
+    }
+  ],
+  "other": [
+    {
+      "title": "General campus support request",
+      "keywords": ["help", "question", "support", "problem"],
+      "quick_fix": "Add any error message, affected service, exact location, and the time the issue started.",
+      "staff_action": "Review for missing details, then assign to IT helpdesk, classroom support, or student services.",
+      "source": "General support intake guide"
+    }
+  ]
+}
