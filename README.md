@@ -72,6 +72,12 @@ Open:
 - Student form: http://127.0.0.1:5000/
 - Staff dashboard: http://127.0.0.1:5000/staff
 
+For a production-style local run:
+
+```powershell
+waitress-serve --host=127.0.0.1 --port=8000 wsgi:app
+```
+
 ## Run Tests
 
 ```powershell
@@ -104,6 +110,13 @@ This project is prepared as a local web application or small internal web servic
 - Start the Flask app behind a production WSGI server for shared use.
 - Keep `GROQ_API_KEY` outside Git and rotate it if exposed.
 - Back up the SQLite database or replace it with PostgreSQL if multiple support staff will use the system concurrently.
+
+Optional container run:
+
+```powershell
+docker build -t campus-support-triage .
+docker run --env-file .env -p 8000:8000 campus-support-triage
+```
 
 ## Environment Variables
 
