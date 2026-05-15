@@ -72,6 +72,15 @@ Open:
 - Student form: http://127.0.0.1:5000/
 - Staff dashboard: http://127.0.0.1:5000/staff
 
+Optional runtime settings:
+
+```powershell
+$env:HOST="127.0.0.1"
+$env:PORT="5000"
+$env:FLASK_DEBUG="1"
+py main.py
+```
+
 For a production-style local run:
 
 ```powershell
