@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Ticket #{{ ticket.id }}{% endblock %}
+
+{% block content %}
+<section class="section-heading">
+  <div>
+    <p class="eyebrow">Ticket #{{ ticket.id }}</p>
+    <h1>{{ ticket.category }}</h1>
+  </div>
+  <a class="secondary-link" href="{{ url_for('staff_dashboard') }}">Back to staff queue</a>
+</section>
+
+<section class="status-strip" aria-label="Ticket status">
+  <span class="badge status">{{ ticket.status.replace('_', ' ').title() }}</span>
+  <span class="badge priority-{{ ticket.priority|lower }}">{{ ticket.priority }} priority</span>
+  <span class="badge">{{ ticket.ai_source }}</span>
+  <span class="badge">{{ "%.0f"|format(ticket.confidence * 100) }}% confidence</span>
+</section>
+
+<div class="detail-grid">
+  <section class="panel">
+    <h2>Student response</h2>
+    <p>{{ ticket.student_response }}</p>
+  </section>
+  <section class="panel">
+    <h2>Suggested quick fix</h2>
+    <p>{{ ticket.suggested_fix }}</p>
+  </section>
+  <section class="panel wide">
+    <h2>Staff summary</h2>
+    <p>{{ ticket.staff_summary }}</p>
+  </section>
+  <section class="panel">
+    <h2>Missing information</h2>
+    {% if ticket.missing_information %}
+      <ul>
+        {% for item in ticket.missing_information.splitlines() %}
+          <li>{{ item }}</li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No missing information detected.</p>
+    {% endif %}
+  </section>
+  <section class="panel">
+    <h2>Original request</h2>
+    <dl>
+      <dt>Name</dt>
+      <dd>{{ ticket.student_name }}</dd>
+      <dt>Email</dt>
+      <dd>{{ ticket.email }}</dd>
+      <dt>Department</dt>
+      <dd>{{ ticket.department }}</dd>
+      <dt>Location</dt>
+      <dd>{{ ticket.location or "Not provided" }}</dd>
+      <dt>Urgency</dt>
+      <dd>{{ ticket.urgency.title() }}</dd>
+    </dl>
+    <p class="request-text">{{ ticket.description }}</p>
+  </section>
+</div>
+
+<form class="status-form" method="post" action="{{ url_for('change_status', ticket_id=ticket.id) }}">
+  <label>
+    <span>Update status</span>
+    <select name="status">
+      {% for status in ["new", "in_progress", "waiting_for_student", "resolved", "closed"] %}
+        <option value="{{ status }}" {% if ticket.status == status %}selected{% endif %}>{{ status.replace('_', ' ').title() }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <button type="submit">Save status</button>
+</form>
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}New Support Ticket{% endblock %}
+
+{% block content %}
+<section class="section-heading">
+  <div>
+    <p class="eyebrow">Student request</p>
+    <h1>Submit a campus support ticket</h1>
+  </div>
+  <a class="secondary-link" href="{{ url_for('staff_dashboard') }}">Open staff queue</a>
+</section>
+
+{% if errors %}
+  <div class="alert" role="alert">
+    <strong>Please fix these fields:</strong>
+    <ul>
+      {% for error in errors %}
+        <li>{{ error }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+{% endif %}
+
+<form class="ticket-form" method="post" action="{{ url_for('submit_ticket') }}">
+  <div class="form-grid">
+    <label>
+      <span>Student name</span>
+      <input name="student_name" value="{{ values.get('student_name', '') }}" required>
+    </label>
+    <label>
+      <span>Email</span>
+      <input type="email" name="email" value="{{ values.get('email', '') }}" required>
+    </label>
+    <label>
+      <span>Department</span>
+      <input name="department" value="{{ values.get('department', '') }}" required>
+    </label>
+    <label>
+      <span>Issue category</span>
+      <select name="reported_category">
+        {% for key, label in categories.items() %}
+          <option value="{{ key }}" {% if values.get('reported_category', 'other') == key %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>
+      <span>Location</span>
+      <input name="location" value="{{ values.get('location', '') }}" placeholder="Building, room, lab, or service area">
+    </label>
+    <label>
+      <span>Urgency</span>
+      <select name="urgency">
+        {% for key, label in urgencies.items() %}
+          <option value="{{ key }}" {% if values.get('urgency', 'normal') == key %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </label>
+  </div>
+  <label class="full-width">
+    <span>Problem description</span>
+    <textarea name="description" rows="7" required>{{ values.get('description', '') }}</textarea>
+  </label>
+  <div class="actions">
+    <button type="submit">Submit ticket</button>
+  </div>
+</form>
+{% endblock %}

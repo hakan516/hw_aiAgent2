@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}Staff Queue{% endblock %}
+
+{% block content %}
+<section class="section-heading">
+  <div>
+    <p class="eyebrow">Support staff</p>
+    <h1>Ticket queue</h1>
+  </div>
+  <a class="secondary-link" href="{{ url_for('index') }}">Create ticket</a>
+</section>
+
+<form class="filters" method="get" action="{{ url_for('staff_dashboard') }}">
+  <label>
+    <span>Status</span>
+    <select name="status">
+      <option value="">All</option>
+      {% for status in statuses %}
+        <option value="{{ status }}" {% if filters.status == status %}selected{% endif %}>{{ status.replace('_', ' ').title() }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>
+    <span>Category</span>
+    <select name="category">
+      <option value="">All</option>
+      {% for label in categories.values() %}
+        <option value="{{ label }}" {% if filters.category == label %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>
+    <span>Priority</span>
+    <select name="priority">
+      <option value="">All</option>
+      {% for priority in priorities %}
+        <option value="{{ priority }}" {% if filters.priority == priority %}selected{% endif %}>{{ priority }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label class="search-field">
+    <span>Search</span>
+    <input name="q" value="{{ filters.q }}" placeholder="Name, email, department, issue">
+  </label>
+  <button type="submit">Filter</button>
+</form>
+
+<section class="queue">
+  {% if tickets %}
+    <table>
+      <thead>
+        <tr>
+          <th>Ticket</th>
+          <th>Student</th>
+          <th>Category</th>
+          <th>Priority</th>
+          <th>Status</th>
+          <th>Created</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for ticket in tickets %}
+          <tr>
+            <td><a href="{{ url_for('ticket_detail', ticket_id=ticket.id) }}">#{{ ticket.id }}</a></td>
+            <td>
+              <strong>{{ ticket.student_name }}</strong>
+              <span>{{ ticket.department }}</span>
+            </td>
+            <td>{{ ticket.category }}</td>
+            <td><span class="badge priority-{{ ticket.priority|lower }}">{{ ticket.priority }}</span></td>
+            <td>{{ ticket.status.replace('_', ' ').title() }}</td>
+            <td>{{ ticket.created_at[:10] }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <div class="empty-state">No tickets match the current filters.</div>
+  {% endif %}
+</section>
+{% endblock %}
